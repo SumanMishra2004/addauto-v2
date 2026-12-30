@@ -1,37 +1,210 @@
-
 @import "tailwindcss";
 
 @theme {
-  /* ============================================================
-     ADDAUTO TECHNOLOGY
-     BRAND PALETTE
-     SOFT LINEN + DUST GREY + ASH GREY + COOL STEEL + DEEP TEAL
-     GOLDEN ORANGE + TIGER ORANGE + FIERY TERRACOTTA
-     SPACE INDIGO + ESPRESSO
-  ============================================================ */
+  /* ── AddAuto Brand Palette ──────────────────────────────────── */
+  --color-hero-bg:          #F1F0E7;
+  --color-hero-bg-secondary:#E4E8DE;
+  --color-hero-surface:     #EAE9DF;
+  --color-forest:           #205A39;
+  --color-forest-deep:      #203D2E;
+  --color-brand-text:       #26332B;
+  --color-brand-muted:      #646B64;
+  --color-orange:           #C96B36;
+  --color-orange-light:     #E8894F;
+  --color-border-subtle:    #D8DCD2;
+  --color-sage-light:       #C8D4C0;
 
+  /* Legacy tokens kept for other components */
+  --color-brand-green:      #068404;
+  --color-off-white:        #F1F0E7;
+  --color-spark:            #FF6600;
+  --color-charcoal:         #26332B;
+  --color-sage:             #DFE2D3;
+  --color-cta:              #205A39;
+  --color-cta-hover:        #174630;
+  --color-brand-green-light:#C8D4C0;
+  --color-primary-text:     #26332B;
+  --color-muted-text:       #646B64;
+  --color-outline-subtle:   #D8DCD2;
+  --color-outline-dark:     #8B978F;
+  --color-deep-forest:      #203D2E;
+  --color-on-deep-forest:   #F1F0E7;
+  --color-primary-forest:   #205A39;
+  --color-on-primary-forest:#F1F0E7;
+  --color-secondary-green:  #174630;
+  --color-on-secondary-green:#F1F0E7;
+  --color-warm-ivory:       #F1F0E7;
+  --color-light-sage:       #DFE2D3;
+  --color-pure-white:       #F1F0E7;
+  --color-dark-surface:     #203D2E;
+  --color-error:            #A32D2D;
+  --color-on-error:         #F1F0E7;
 
-  /* ============================================================
-     ORIGINAL BRAND PALETTE
-  ============================================================ */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
 
-  --color-brand-soft-linen: #E0E2DB;
-  --color-brand-dust-grey: #D2D4C8;
-  --color-brand-ash-grey: #B8BDB5;
-  --color-brand-cool-steel: #889696;
-  --color-brand-deep-teal: #5F7470;
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section-sm: 48px;
+  --spacing-section-lg: 80px;
+  --spacing-page-margin: 24px;
 
-  /* Original extended shades */
-  --color-brand-teal-dark: #465B57;
-  --color-brand-teal-light: #718783;
-  --color-brand-linen-light: #EBECE7;
-  --color-brand-grey-light: #C5C9C0;
+  --font-display:  var(--font-yrsa), serif;
+  --font-headline: var(--font-yrsa), serif;
+  --font-title:    var(--font-lato), sans-serif;
+  --font-body:     var(--font-lato), sans-serif;
+  --font-label:    var(--font-lato), sans-serif;
+  --font-mono:     "Source Code Pro", monospace;
 
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 62px;
+  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg--font-weight: 600;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-headline-lg: 40px;
+  --text-headline-lg--line-height: 46px;
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 34px;
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--font-weight: 700;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 700;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
 
-  /* ============================================================
-     GOLDEN ORANGE
-  ============================================================ */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --default-transition-duration: 150ms;
+}
 
+@layer base {
+  * {
+    border-color: var(--color-border-subtle);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-hero-bg);
+    color: var(--color-brand-text);
+    font-family: var(--font-body);
+  }
+
+  ::selection {
+    background-color: var(--color-sage-light);
+    color: var(--color-brand-text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@theme {
+  /* AddAuto forest green theme (light only) */
+  --color-brand-green: #068404;
+  --color-off-white: #EEECE2;
+  --color-spark: #FF6600;
+  --color-charcoal: #06066C;
+  --color-sage: #DFE2D3;
+
+  /* Accessible shades for buttons and hover */
+  --color-cta: #057003;
+  --color-cta-hover: #045502;
+  --color-brand-green-light: #CFE0CF;
+
+  /* Text and borders */
+  --color-primary-text: var(--color-charcoal);
+  --color-muted-text: #4A4A6A;
+  --color-outline-subtle: #D5DBD3;
+  --color-outline-dark: #8B978F;
+
+  /* Semantic (existing names, new values) */
+  --color-deep-forest: var(--color-charcoal);
+  --color-on-deep-forest: var(--color-off-white);
+  --color-primary-forest: var(--color-cta);
+  --color-on-primary-forest: var(--color-off-white);
+  --color-secondary-green: var(--color-cta-hover);
+  --color-on-secondary-green: var(--color-off-white);
+  --color-olive-lime: var(--color-cta);
+  --color-on-olive-lime: var(--color-off-white);
+  --color-highlight-green: var(--color-brand-green);
+  --color-on-highlight-green: var(--color-off-white);
+  --color-warm-ivory: var(--color-off-white);
+  --color-on-warm-ivory: var(--color-charcoal);
+  --color-light-sage: var(--color-sage);
+  --color-on-light-sage: var(--color-charcoal);
+  --color-pure-white: var(--color-off-white);
+  --color-on-pure-white: var(--color-charcoal);
+  --color-dark-surface: var(--color-charcoal);
+  --color-dark-surface-alt: var(--color-charcoal);
+  --color-on-dark-surface: var(--color-off-white);
+  --color-error: #A32D2D;
+  --color-on-error: var(--color-off-white);
+
+  /* Former grey and teal names */
+  --color-brand-soft-linen: var(--color-off-white);
+  --color-brand-linen-light: var(--color-off-white);
+  --color-brand-dust-grey: var(--color-sage);
+  --color-brand-grey-light: var(--color-sage);
+  --color-brand-ash-grey: var(--color-outline-subtle);
+  --color-brand-cool-steel: var(--color-outline-dark);
+  --color-brand-deep-teal: var(--color-muted-text);
+  --color-brand-teal-dark: var(--color-charcoal);
+  --color-brand-teal-light: var(--color-muted-text);
+
+  /* Light theme */
+  --color-light-primary: var(--color-cta);
+  --color-light-on-primary: var(--color-off-white);
+  --color-light-secondary: var(--color-charcoal);
+  --color-light-on-secondary: var(--color-off-white);
+  --color-light-tertiary: var(--color-brand-green);
+  --color-light-on-tertiary: var(--color-off-white);
+  --color-light-accent: var(--color-brand-green);
+  --color-light-on-accent: var(--color-off-white);
+  --color-light-surface: var(--color-off-white);
+  --color-light-surface-container: var(--color-sage);
+  --color-light-surface-container-low: var(--color-off-white);
+  --color-light-on-surface: var(--color-charcoal);
+  --color-light-on-surface-variant: var(--color-muted-text);
+  --color-light-outline: var(--color-outline-subtle);
+
+  /* Dark names, kept so existing classes still work */
+  --color-dark-primary: var(--color-brand-green);
+  --color-dark-on-primary: var(--color-off-white);
+  --color-dark-secondary: var(--color-outline-dark);
+  --color-dark-on-secondary: var(--color-charcoal);
+  --color-dark-tertiary: var(--color-brand-green);
+  --color-dark-on-tertiary: var(--color-off-white);
+  --color-dark-surface-container: var(--color-charcoal);
+  --color-dark-surface-container-low: var(--color-charcoal);
+  --color-dark-on-surface: var(--color-off-white);
+  --color-dark-on-surface-variant: var(--color-sage);
+  --color-dark-outline: var(--color-outline-dark);
+
+  /* Legacy scales: not part of the brand, delete if unused */
   --color-golden-orange-50: #FFF9E8;
   --color-golden-orange-100: #FFF0C2;
   --color-golden-orange-200: #FFE18A;
@@ -43,12 +216,6 @@
   --color-golden-orange-800: #794B00;
   --color-golden-orange-900: #4F3000;
   --color-golden-orange-950: #301D00;
-
-
-  /* ============================================================
-     TIGER ORANGE
-  ============================================================ */
-
   --color-tiger-orange-50: #FFF5E9;
   --color-tiger-orange-100: #FFE7C8;
   --color-tiger-orange-200: #FFD095;
@@ -60,12 +227,6 @@
   --color-tiger-orange-800: #793B00;
   --color-tiger-orange-900: #4E2600;
   --color-tiger-orange-950: #301700;
-
-
-  /* ============================================================
-     FIERY TERRACOTTA
-  ============================================================ */
-
   --color-fiery-terracotta-50: #FFF2ED;
   --color-fiery-terracotta-100: #FFDED3;
   --color-fiery-terracotta-200: #FFBBA7;
@@ -77,12 +238,6 @@
   --color-fiery-terracotta-800: #6E291C;
   --color-fiery-terracotta-900: #481D16;
   --color-fiery-terracotta-950: #2C100D;
-
-
-  /* ============================================================
-     SPACE INDIGO
-  ============================================================ */
-
   --color-space-indigo-50: #EFF1F9;
   --color-space-indigo-100: #DCE1F1;
   --color-space-indigo-200: #BDC7E5;
@@ -94,12 +249,6 @@
   --color-space-indigo-800: #202C59;
   --color-space-indigo-900: #182143;
   --color-space-indigo-950: #0E142C;
-
-
-  /* ============================================================
-     ESPRESSO
-  ============================================================ */
-
   --color-espresso-50: #F8F1EF;
   --color-espresso-100: #EDDFDC;
   --color-espresso-200: #DFC2BC;
@@ -112,215 +261,60 @@
   --color-espresso-900: #3D1712;
   --color-espresso-950: #250D0A;
 
-
-  /* ============================================================
-     SEMANTIC COLOURS
-  ============================================================ */
-
-  /* Main background */
-  --color-deep-forest: #202C59;
-  --color-on-deep-forest: #E0E2DB;
-
-  /* Primary brand */
-  --color-primary-forest: #202C59;
-  --color-on-primary-forest: #E0E2DB;
-
-  /* Secondary brand */
-  --color-secondary-green: #5F7470;
-  --color-on-secondary-green: #E0E2DB;
-
-  /* Primary CTA */
-  --color-olive-lime: #F0A202;
-  --color-on-olive-lime: #202C59;
-
-  /* Highlight */
-  --color-highlight-green: #D95D39;
-  --color-on-highlight-green: #FFF2ED;
-
-  /* Main surfaces */
-  --color-warm-ivory: #E0E2DB;
-  --color-on-warm-ivory: #202C59;
-
-  /* Cards and sections */
-  --color-light-sage: #D2D4C8;
-  --color-on-light-sage: #202C59;
-
-  /* No pure white */
-  --color-pure-white: #EBECE7;
-  --color-on-pure-white: #202C59;
-
-  /* Typography */
-  --color-primary-text: #202C59;
-  --color-muted-text: #687774;
-
-  /* Borders */
-  --color-outline-subtle: #B8BDB5;
-  --color-outline-dark: #889696;
-
-  /* Dark surfaces */
-  --color-dark-surface: #202C59;
-  --color-dark-surface-alt: #581F18;
-  --color-on-dark-surface: #E0E2DB;
-
-  /* Status */
-  --color-error: #A34D4D;
-  --color-on-error: #E0E2DB;
-
-
-  /* ============================================================
-     LIGHT THEME
-  ============================================================ */
-
-  --color-light-primary: #202C59;
-  --color-light-on-primary: #E0E2DB;
-
-  --color-light-secondary: #5F7470;
-  --color-light-on-secondary: #E0E2DB;
-
-  --color-light-tertiary: #D95D39;
-  --color-light-on-tertiary: #FFF2ED;
-
-  --color-light-accent: #F0A202;
-  --color-light-on-accent: #202C59;
-
-  --color-light-surface: #E0E2DB;
-  --color-light-surface-container: #D2D4C8;
-  --color-light-surface-container-low: #EBECE7;
-
-  --color-light-on-surface: #202C59;
-  --color-light-on-surface-variant: #687774;
-  --color-light-outline: #B8BDB5;
-
-
-  /* ============================================================
-     DARK THEME
-  ============================================================ */
-
-  --color-dark-primary: #F0A202;
-  --color-dark-on-primary: #202C59;
-
-  --color-dark-secondary: #889696;
-  --color-dark-on-secondary: #202C59;
-
-  --color-dark-tertiary: #D95D39;
-  --color-dark-on-tertiary: #FFF2ED;
-
-  --color-dark-surface: #202C59;
-  --color-dark-surface-container: #293B66;
-  --color-dark-surface-container-low: #182143;
-
-  --color-dark-on-surface: #E0E2DB;
-  --color-dark-on-surface-variant: #D2D4C8;
-  --color-dark-outline: #889696;
-
-
-  /* ============================================================
-     BORDER RADIUS
-  ============================================================ */
-
   --radius-sm: 4px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 24px;
-
-
-  /* ============================================================
-     SPACING
-  ============================================================ */
 
   --spacing-gutter-xs: 4px;
   --spacing-gutter-sm: 8px;
   --spacing-gutter-md: 16px;
   --spacing-gutter-lg: 24px;
   --spacing-gutter-xl: 32px;
-
   --spacing-section-sm: 48px;
   --spacing-section-lg: 80px;
-
   --spacing-page-margin: 24px;
 
-
-  /* ============================================================
-     TYPOGRAPHY
-  ============================================================ */
-
-  --font-display: "Yrsa", sans-serif;
-  --font-headline: "Yrsa", sans-serif;
+  --font-display: "Yrsa", serif;
+  --font-headline: "Yrsa", serif;
   --font-title: "Lato", sans-serif;
   --font-body: "Lato", sans-serif;
   --font-label: "Lato", sans-serif;
   --font-mono: "Source Code Pro", monospace;
 
-
-  /* DISPLAY */
-
   --text-display-lg: 56px;
   --text-display-lg--line-height: 62px;
   --text-display-lg--letter-spacing: -0.75px;
   --text-display-lg--font-weight: 600;
-
   --text-display-lg-mobile: 32px;
   --text-display-lg-mobile--line-height: 38px;
-
-
-  /* HEADLINES */
-
   --text-headline-lg: 40px;
   --text-headline-lg--line-height: 46px;
-
   --text-headline-lg-mobile: 28px;
   --text-headline-lg-mobile--line-height: 34px;
-
   --text-headline-md: 28px;
   --text-headline-md--line-height: 34px;
-
-
-  /* TITLES */
-
   --text-title-lg: 20px;
   --text-title-lg--line-height: 28px;
   --text-title-lg--font-weight: 700;
-
   --text-title-md: 16px;
   --text-title-md--line-height: 24px;
   --text-title-md--font-weight: 700;
-
-
-  /* BODY */
-
   --text-body-lg: 18px;
   --text-body-lg--line-height: 28px;
-
   --text-body-md: 15px;
   --text-body-md--line-height: 24px;
-
-
-  /* LABELS */
-
   --text-label-lg: 14px;
   --text-label-lg--line-height: 20px;
-
   --text-label-sm: 12px;
   --text-label-sm--line-height: 16px;
-
   --text-mono-sm: 12px;
   --text-mono-sm--line-height: 16px;
 
-
-  /* ============================================================
-     TRANSITIONS
-  ============================================================ */
-
   --ease-state-change: ease-out;
   --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
-
   --default-transition-duration: 150ms;
 }
-
-
-/* ============================================================
-   GLOBAL BASE STYLES
-============================================================ */
 
 @layer base {
   * {
@@ -332,13 +326,19 @@
   }
 
   body {
-    background-color: var(--color-brand-soft-linen);
-    color: var(--color-primary-text);
+    background-color: var(--color-off-white);
+    color: var(--color-charcoal);
     font-family: var(--font-body);
   }
 
   ::selection {
-    background-color: var(--color-golden-orange-200);
-    color: var(--color-space-indigo-900);
+    background-color: var(--color-brand-green-light);
+    color: var(--color-charcoal);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
