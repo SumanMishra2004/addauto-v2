@@ -99,7 +99,7 @@ export default function HeroSection() {
               tracking-[0.17em] text-muted-text
               sm:text-xs
             ">
-              Innovation
+              hi Innovation
             </span>
 
             <span className="text-primary-forest">•</span>
